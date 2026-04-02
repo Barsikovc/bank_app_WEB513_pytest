@@ -58,14 +58,37 @@ def get_operations_last_num(operations, operations_num=5, order='1'):
     return operations_last_num
 
 
+def get_operations_formatted(operations_last_num):
+    operations_formatted = []
+    for operation in operations_last_num:
+        date = datetime.strptime(operation['date'], "%Y-%m-%dT%H:%M:%S.%f").strftime('%d.%m.%Y - %H:%M:%S')
+        description = operation['description']
+        payer = operation['from'].split()
+        payment_type = payer.pop(-1)
+        if payer[0] == 'Счет':
+            payment_type = f'**{payment_type[-4:]}'
+        else:
+            payment_type = f'{payment_type[:4]} {payment_type[4:6]}**  **** {payment_type[-4:]}'
+        payer = ' '.join(payer)
+        recipient = f'{operation['to'].split()[0]} **{operation['to'][-4:]}'
+        operation_amount = f'{operation['operationAmount']['amount']} {operation['operationAmount']['currency']['name']}'
+        operations_formatted.append(
+            f'{date}\n{description}\n{payer} {payment_type}->{recipient}\n{operation_amount}\n'
+        )
+    return operations_formatted
+
+
 if __name__ == '__main__':
-    # OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
-    # data, info = get_operations_url(OPERATIONS_URL)
-    # filepath = write_operations_data('transactions', data)
-    local_file_path = fr'transactions\transactions.json'
+    OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
+    data, info = get_operations_url(OPERATIONS_URL)
+    local_file_path = write_operations_data('transactions', data)
+    # local_file_path = fr'transactions\transactions.json'
     operations_all = get_operations_local(local_file_path)
     operations_executed = get_operations_executed(operations_all)
     operations_from = get_operations_from(operations_executed)
     print(len(operations_all))
     print(len(operations_executed))
     print(len(operations_from))
+    operations_last_num = get_operations_last_num(operations_from, 5, '2')
+    print(operations_last_num)
+    print(' '.join(get_operations_formatted(operations_last_num)))

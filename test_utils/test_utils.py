@@ -11,3 +11,8 @@ from utils import utils
 
 def test_02_write_operations_data(data_to_test_01):
     assert utils.write_operations_data('transactions_test', data_to_test_01) == r'transactions\transactions_test.json'
+
+
+def test_03_get_operations_local():
+    assert len(utils.get_operations_local(r'transactions\transactions_test.json')) > 0
+    assert utils.get_operations_local(r'transactions\transactions_test.json')[0]['id'] == 441945886

@@ -40,6 +40,14 @@ def get_operations_executed(operations_all):
     return operations_executed
 
 
+def get_operations_from(operations_executed):
+    operation_from = []
+    for operation in operations_executed:
+        if 'from' in operation:
+            operation_from.append(operation)
+    return operation_from
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     data, info = get_operations_url(OPERATIONS_URL)

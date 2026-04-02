@@ -22,6 +22,13 @@ def test_04_get_operations_executed(data_to_test_01, data_to_test_02):
     assert len(utils.get_operations_executed(data_to_test_01)) == 4
     assert len(utils.get_operations_executed(data_to_test_02)) == 3
 
+
 def test_05_get_operations_from(data_to_test_01, data_to_test_02):
     assert len(utils.get_operations_from(data_to_test_01)) == 4
     assert len(utils.get_operations_from(data_to_test_02)) == 3
+
+
+def test_get_operations_last_num(data_to_test_01):
+    assert len(utils.get_operations_last_num(data_to_test_01, 2, '1')) == 2
+    assert utils.get_operations_last_num(data_to_test_01, 2, '1')[0]['date'] == '2018-03-23T10:45:06.972075'
+    assert utils.get_operations_last_num(data_to_test_01, 2, '2')[0]['date'] == '2019-08-26T10:50:58.294041'

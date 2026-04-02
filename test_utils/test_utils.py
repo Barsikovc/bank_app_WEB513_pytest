@@ -16,3 +16,12 @@ def test_02_write_operations_data(data_to_test_01):
 def test_03_get_operations_local():
     assert len(utils.get_operations_local(r'transactions\transactions_test.json')) > 0
     assert utils.get_operations_local(r'transactions\transactions_test.json')[0]['id'] == 441945886
+
+
+def test_04_get_operations_executed(data_to_test_01, data_to_test_02):
+    assert len(utils.get_operations_executed(data_to_test_01)) == 4
+    assert len(utils.get_operations_executed(data_to_test_02)) == 3
+
+def test_05_get_operations_from(data_to_test_01, data_to_test_02):
+    assert len(utils.get_operations_from(data_to_test_01)) == 4
+    assert len(utils.get_operations_from(data_to_test_02)) == 3

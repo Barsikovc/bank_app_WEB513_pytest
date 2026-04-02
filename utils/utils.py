@@ -18,6 +18,14 @@ def get_operations_url(url):
         return None, f'INFO: ошибка {err}'
 
 
+def write_operations_data(filepath, data):
+    with open(fr'transactions\{filepath}.json', 'w', encoding='utf-8') as fp:
+        json.dump(data, fp, ensure_ascii=False, indent=2)
+        print(fr'Данные записаны успешно! Путь к файлу: transactions\{filepath}.json')
+    return fr'transactions\{filepath}.json'
+
+
 if __name__ == '__main__':
     OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
     data, info = get_operations_url(OPERATIONS_URL)
+    filepath = write_operations_data('transactions', data)

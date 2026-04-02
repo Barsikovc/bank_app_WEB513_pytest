@@ -1,0 +1,25 @@
+# Игнорировать файлы для IDE
+.vscode/
+*.code-workspace
+.idea/
+*.iml
+
+# Игнорировать файлы для виртуального окружения
+.venv/
+venv/
+*.pyc
+
+# Игнорировать конфиденциальные файлы
+.env
+
+# Игнорировать папки для сборки
+node_modules/
+dist/
+
+test_utils/.coverage
+test_utils/transactions
+
+transactions/transactions_1.json
+
+
+/utils/transactions/transactions.json

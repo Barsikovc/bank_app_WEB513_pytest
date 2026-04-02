@@ -48,9 +48,24 @@ def get_operations_from(operations_executed):
     return operation_from
 
 
+def get_operations_last_num(operations, operations_num=5, order='1'):
+    if order == '1':
+        param = False
+    else:
+        param = True
+    operations_sort = sorted(operations, key=lambda operation: operation['date'], reverse=param)
+    operations_last_num = operations_sort[:operations_num]
+    return operations_last_num
+
+
 if __name__ == '__main__':
-    OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
-    data, info = get_operations_url(OPERATIONS_URL)
-    filepath = write_operations_data('transactions', data)
-    operations_all = get_operations_local(filepath)
-    print(operations_all)
+    # OPERATIONS_URL = "https://www.jsonkeeper.com/b/VK9M"
+    # data, info = get_operations_url(OPERATIONS_URL)
+    # filepath = write_operations_data('transactions', data)
+    local_file_path = fr'transactions\transactions.json'
+    operations_all = get_operations_local(local_file_path)
+    operations_executed = get_operations_executed(operations_all)
+    operations_from = get_operations_from(operations_executed)
+    print(len(operations_all))
+    print(len(operations_executed))
+    print(len(operations_from))
